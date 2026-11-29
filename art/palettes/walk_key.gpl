@@ -8,9 +8,9 @@ Columns: 3
 # chosen palette. Outline and the fixed colours are never swapped.
 #
   0   0   1	Outline (fixed)
-189 134 101	Skin dark
-215 159 125	Skin mid
-246 211 159	Skin light
+196 129 114	Skin dark
+248 190 163	Skin mid
+241 194 172	Skin light
  74  44  32	Hair dark
 111  68  48	Hair mid
 154 100  67	Hair light
@@ -26,7 +26,11 @@ Columns: 3
 255 255 255	White (fixed: eyes, teeth, shine)
 138 146 156	Metal dark (fixed)
 196 202 209	Metal light (fixed)
-222 229 235	Underwear vest (fixed: base body only)
- 53  61  70	Underwear shorts dark (fixed: base body only)
- 86  90  99	Underwear shorts mid (fixed: base body only)
-109 120 122	Underwear shorts light (fixed: base body only)
+128  72  49	Mouth and creases (fixed: base body only)
+ 22   3   1	Face lines (fixed: base body only)
+247 236 229	Eye white (fixed: base body only)
+220 227 233	Vest (fixed: base body only)
+167 177 186	Vest shade (fixed: base body only)
+153 143 144	Vest edge (fixed: base body only)
+ 35  36  42	Shorts dark (fixed: base body only)
+ 66  69  75	Shorts mid (fixed: base body only)

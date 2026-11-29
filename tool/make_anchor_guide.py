@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the colour-coded body-part guide for Aseprite.
 
-Reads the finished body (assets/character/base/base_fair.png), colours every
+Reads the finished body (art/legacy/base/base_fair.png), colours every
 pixel by the body part it belongs to, and writes:
 
   art/templates/anchor_guide.png          64x64, import as a locked guide layer
@@ -15,7 +15,7 @@ import sys
 import zlib
 from pathlib import Path
 
-SRC = Path('assets/character/base/base_fair.png')
+SRC = Path('art/legacy/base/base_fair.png')
 OUT = Path('art/templates')
 
 # Each part: name, colour (RGBA), and a test on (x, y). First match wins.

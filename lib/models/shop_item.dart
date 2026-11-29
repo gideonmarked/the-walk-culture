@@ -87,7 +87,7 @@ bool rarityTierUnlocked(Rarity rarity, int spendableSteps) =>
     walletTierReached(kRarityTier[rarity]!, spendableSteps);
 
 /// The **character sheet**: 64x64 — the size the base art is authored at (see
-/// `assets/character/base/tones.json`, `sourceSize` 64x64). The base body and
+/// `art/legacy/base/tones.json`, `sourceSize` 64x64). The base body and
 /// everything worn on it (tops, hair, hats, shoes…) uses this size and stacks
 /// paper-doll style, so every layer shares one skeleton.
 const double kCanvas = 64;

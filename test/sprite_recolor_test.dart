@@ -215,7 +215,7 @@ void main() {
     });
 
     test('reads the Hash layout the existing tones.json uses', () {
-      final file = File('assets/character/base/tones.json').readAsStringSync();
+      final file = File('art/legacy/base/tones.json').readAsStringSync();
       final s =
           SpriteSheet.fromAseprite(jsonDecode(file) as Map<String, dynamic>);
       expect(s.frames, hasLength(5));

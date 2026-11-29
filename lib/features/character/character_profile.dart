@@ -16,6 +16,10 @@ import '../../widgets/pixel_sprite.dart';
 /// yet (so the composite still reads sensibly). Real art ignores this and uses
 /// [ShopItem.x]/[y]. Alignments are frame-relative, so they survive a canvas
 /// resize.
+/// The body shown until the player equips one: Fair skin in the default
+/// white vest and dark shorts, which are drawn into the body itself.
+const String kDefaultBodyId = 'base_fair';
+
 const Map<ItemSlot, Alignment> _fallbackAlign = {
   ItemSlot.base: Alignment.center,
   ItemSlot.bottom: Alignment(0, 0.35),
@@ -160,7 +164,8 @@ class _StageState extends ConsumerState<_Stage>
     final size = kStage * scale;
 
     ShopItem? itemFor(ItemSlot slot) {
-      final id = equipped[slot];
+      final id = equipped[slot] ??
+          (slot == ItemSlot.base ? kDefaultBodyId : null);
       if (id == null) return null;
       for (final item in kShopCatalog) {
         if (item.id == id) return item;

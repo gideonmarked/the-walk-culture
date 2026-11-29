@@ -12,18 +12,19 @@ enum ColorZone { skin, hair, primary, secondary, accent }
 /// The key ramps, exactly as in `art/palettes/walk_key.gpl` (0xRRGGBB).
 /// Change one here and in the .gpl together, or old art stops recolouring.
 const Map<ColorZone, List<int>> kKeyRamps = {
-  ColorZone.skin: [0xbd8665, 0xd79f7d, 0xf6d39f],
+  ColorZone.skin: [0xc48172, 0xf8bea3, 0xf1c2ac],
   ColorZone.hair: [0x4a2c20, 0x6f4430, 0x9a6443],
   ColorZone.primary: [0x7a1e2c, 0xb9303f, 0xe2606b],
   ColorZone.secondary: [0x1e3c78, 0x2f61b7, 0x5e8fe1],
   ColorZone.accent: [0x87570f, 0xc88a1d, 0xf1bd4e],
 };
 
-/// Skin tones, sampled from the finished bodies in `assets/character/base/`
-/// (shadow, mid) with a highlight added where the art had none.
+/// Skin tones, sampled from the old bodies (shadow, mid) with a highlight
+/// added where the art had none. Fair is the key ramp itself, so the default
+/// body shows exactly as drawn in `art/base/base.aseprite`.
 const Map<String, List<int>> kSkinPalettes = {
   'light': [0xbda08c, 0xe0cdc0, 0xf8edf2],
-  'fair': [0xa36f50, 0xd79f7d, 0xf6d39f],
+  'fair': [0xc48172, 0xf8bea3, 0xf1c2ac],
   'medium': [0x774b31, 0xc5835b, 0xdba27a],
   'brown': [0x6e4126, 0x915a39, 0xb07650],
   'dark': [0x392011, 0x58331d, 0x774a2c],
