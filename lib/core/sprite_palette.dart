@@ -23,7 +23,7 @@ const Map<ColorZone, List<int>> kKeyRamps = {
 /// added where the art had none. Fair is the key ramp itself, so the default
 /// body shows exactly as drawn in `art/base/base.aseprite`.
 const Map<String, List<int>> kSkinPalettes = {
-  'light': [0xbda08c, 0xe0cdc0, 0xf8edf2],
+  'light': [0xbda08c, 0xe0cdc0, 0xe8d8ce],
   'fair': [0xc48172, 0xf8bea3, 0xf1c2ac],
   'medium': [0x774b31, 0xc5835b, 0xdba27a],
   'brown': [0x6e4126, 0x915a39, 0xb07650],
