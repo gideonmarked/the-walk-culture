@@ -297,10 +297,12 @@ class PlayerController extends StateNotifier<PlayerState> {
 
   static const _praySeenKey = 'twc_pray_total_seen_v1';
 
-  /// Surface a social notification when the total prayers across the player's own
-  /// shared requests has grown since we last looked. The first run baselines
-  /// silently (no notification for prayers that happened before this existed).
-  /// Server-backed, so it's a no-op offline — lights up once Supabase is live.
+  /// Tell the player "Someone prayed for you today" when the total prayers
+  /// across their own shared requests has grown since we last looked. At most
+  /// once a day: the id is the day, so more prayers that day don't stack up
+  /// more notifications. The first run baselines silently (no notification for
+  /// prayers that happened before this existed). Server-backed, so it's a no-op
+  /// offline.
   Future<void> _maybeCheckPrayerSocial() async {
     final svc = _ref.read(prayerRequestServiceProvider);
     if (!svc.online) return;
@@ -309,14 +311,11 @@ class PlayerController extends StateNotifier<PlayerState> {
     final prefs = await SharedPreferences.getInstance();
     final seen = prefs.getInt(_praySeenKey) ?? total; // baseline on first sight
     if (total > seen) {
-      final delta = total - seen;
       _notify(
         NotifKind.social,
-        'Someone prayed for you',
-        delta == 1
-            ? 'Someone just prayed for your request. 🙏'
-            : '$delta people have prayed for your requests. 🙏',
-        id: 'pray-$total',
+        'Someone prayed for you today',
+        'Someone prayed for your prayer request. 🙏',
+        id: 'pray-$_todayKey',
       );
     }
     await prefs.setInt(_praySeenKey, total);

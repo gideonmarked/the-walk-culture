@@ -45,7 +45,11 @@ class _RootState extends ConsumerState<_Root> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Steps accrue while the app is backgrounded — sync the moment we return.
     if (state == AppLifecycleState.resumed) {
-      ref.read(playerControllerProvider.notifier).syncSteps();
+      final player = ref.read(playerControllerProvider.notifier);
+      player.syncSteps();
+      // Catch prayers that came in while we were away, without waiting for
+      // the next 20-second poll.
+      player.refreshPrayerSocial();
     }
   }
 
